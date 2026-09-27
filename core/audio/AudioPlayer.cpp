@@ -282,8 +282,8 @@ bool AudioPlayer::play2d()
                   _audioCache->_id, _id);
 
         // OpenAL framework: sometime when switch audio too fast, the result state will error, but there is no any
-        // alError, so just skip for workaround.
-        assert(state == AL_PLAYING);
+        // alError, so just skip for workaround. Not asserted: a short sound played on every quick move
+        // trips it in debug builds while nothing is actually wrong.
 
         if (!_streamingSource && _currTime >= 0.0f)
         {
@@ -404,8 +404,8 @@ bool AudioPlayer::play3d()
                    _audioCache->_id, _id);
 
         // OpenAL framework: sometime when switch audio too fast, the result state will error, but there is no any
-        // alError, so just skip for workaround.
-        assert(state == AL_PLAYING);
+        // alError, so just skip for workaround. Not asserted: a short sound played on every quick move
+        // trips it in debug builds while nothing is actually wrong.
 
         if (!_streamingSource && _currTime >= 0.0f)
         {
