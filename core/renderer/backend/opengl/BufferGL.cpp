@@ -84,6 +84,11 @@ void BufferGL::reloadBuffer()
     if (!_needDefaultStoredData)
         return;
 
+    // A buffer that never received data has no store to restore, e.g. the renderer's triangle batch buffers before
+    // anything was batched. Its owner allocates the store with updateData() on first use, as before the context loss.
+    if (_bufferAllocated == 0)
+        return;
+
     _bufferAlreadyFilled = true;
     updateData(_data, _bufferAllocated);
 }
