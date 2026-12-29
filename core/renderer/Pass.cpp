@@ -113,7 +113,9 @@ Pass* Pass::clone() const
     auto pass          = new Pass();
     pass->_renderState = _renderState;
 
-    pass->setProgramState(_programState->clone());
+    auto* state = _programState->clone();
+    pass->setProgramState(state);
+    state->release();  // the pass holds it now
 
     pass->_vertexAttribBinding = _vertexAttribBinding;
     AX_SAFE_RETAIN(pass->_vertexAttribBinding);

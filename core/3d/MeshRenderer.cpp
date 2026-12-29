@@ -225,7 +225,9 @@ bool MeshRenderer::loadFromCache(std::string_view path)
         {
             // cloning is needed in order to have one state per mesh
             auto glstate = meshdata->programStates.at(i);
-            _meshes.at(i)->setProgramState(glstate->clone());
+            auto* state = glstate->clone();
+            _meshes.at(i)->setProgramState(state);
+            state->release();  // the mesh's material holds it now
         }
         return true;
     }
